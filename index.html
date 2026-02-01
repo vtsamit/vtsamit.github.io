@@ -6,7 +6,7 @@
         content="">
   <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ContactSDF: Signed Distance Functions as Multi-Contact Models for Dexterous Manipulation</title>
+  <title>RoDiF: Robust Direct Fine-Tuning of Diffusion Policies with Corrupted Human Feedback</title>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
@@ -105,10 +105,13 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">ContactSDF: Signed Distance Functions as Multi-Contact Models for Dexterous Manipulation</h1>
+          <h1 class="title is-1 publication-title">RoDiF: Robust Direct Fine-Tuning of Diffusion Policies with Corrupted Human Feedback</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">
-              <a href="https://asu-iris.github.io/" target="_blank">Wen Yang, </a>&nbsp&nbsp</span>
+              <a href="https://asu-iris.github.io/" target="_blank">Amitesh Vatsa, </a>&nbsp&nbsp</span>
+
+            <span class="author-block">
+              <a href="https://asu-iris.github.io/" target="_blank">Zhixian Xie, </a>&nbsp&nbsp</span>
 
             <span class="author-block">
               <a href="https://asu-iris.github.io/" target="_blank">Wanxin Jin</a></span>
@@ -141,7 +144,7 @@
             <div class="publication-links">
               <!-- PDF Link. -->
               <span class="link-block">
-                <a href="https://proceedings.neurips.cc/paper/2020/hash/5a7b238ba0f6502e5d6be14424b20ded-Abstract.html" target="_blank"
+                <a href="https://drive.google.com/file/d/1PZmu8Am3uQcDAjonxLm4N6gl0XD8Oan4/view?usp=sharing" target="_blank"
                    class="external-link button is-normal is-rounded is-dark">
                   <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -165,7 +168,7 @@
                   <span class="icon">
                       <i class="fab fa-github"></i>
                   </span>
-                  <span>Code Repo</span>
+                  <span>Code Repo (Coming Soon)</span>
                 </a>
               </span>
 
@@ -176,7 +179,7 @@
                     <span class="icon">
                         <i class="fab fa-youtube"></i>
                     </span>
-                    <span>Video demo</span>
+                    <span>Video demo (Coming Soon)</span>
                   </a>
                 </span>
                             <!-- Code Link. -->
@@ -211,58 +214,6 @@
 
 
 <!-- teaser section (very important) -->   
-<section class="hero teaser">
-  <div class="container is-max-desktop">
-      <h2 class="subtitle has-text-centered">
-        <b>Overview:</b> 
-        we propose ContactSDF, a method that uses signed distance functions (SDFs) to approximate multi-contact models, including both collision detection and time-stepping routines.
-        ContactSDF achieves a closed-form state dynamics and end-to-end differentiability, enabling efficient model learning and optimization for contact-rich manipulation. 
-        <br><br>
-    
-        <!-- significant video or figure goes here -->    
-        <hr>
-        <br>
-        <figure>
-          <h2 class="title is-2">Long take uncut demo: <br> learning dexterous manipulation from scratch on hardware</h2>
-          <!-- <figcaption style="text-align: center; color: #888;">
-            Long take uncut video: Allegro hand learning dexterous manipulation from scratch on hardware
-            </figcaption> -->
-            <!-- <br> -->
-          <video id="teaser" muted loop playsinline controls style="width: 100%; max-width: 1000px; height: auto;">
-            <source src="./static/videos/hardware/hardware_learning_from_scratch.mp4"
-                    type="video/mp4">
-          </video>
-            <br>
-            <br>
-            <br>
-
-            <hr>
-            <br>
-            <h2 class="title is-2">Evaluation with the learned ContactSDF model</h2>
-            <div class="columns is-mobile is-vcentered">
-              <div class="column is-half" style="background-color: black; padding: 10px;">
-                <p style="text-align: center; color: white; font-size: 24px;"><b>Counterclockwise reorientation</b></p>
-                <video class="video"  
-                  autoplay controls muted loop playsinline 
-                  style="width: 450px; height: 300px; display: block; margin: 0 auto;" 
-                  src="./static/videos/hardware/hardware_ccw.mp4"> 
-                </video>
-              </div>
-              <div class="column is-half" style="background-color: black; padding: 10px;">
-                <p style="text-align: center; color: white; font-size: 24px;"><b>Clockwise reorientation</b></p>
-                <video class="video"  
-                  autoplay controls muted loop playsinline 
-                  style="width: 450px; height: 300px; display: block; margin: 0 auto;" 
-                  src="./static/videos/hardware/hardware_cw.mp4"> 
-                </video>
-              </div>
-            
-            </div>
-        </figure>
-      </h2>
-  </div>
-
-</section>
 
 
 <!-- Abstract. section -->
@@ -364,24 +315,27 @@
       <br>
       <hr>
       <br>
-      <h2 class="title is-2">How does ContactSDF work?</h2>
+      <h2 class="title is-2">How does Rodif work?</h2>
       <div class="content text-align: left">
         <br>
         <!-- Figure -->
         <figure>
-          <img src="./static/images/web_intro_fig.png" alt="Description of the image" style="max-width: 70%; height: auto;">
+          <img src="./static/images/Screenshot 2026-02-01 at 02-15-50 RoDiF2-1.pdf.png" alt="Description of the image" style="max-width: 70%; height: auto;">
           <figcaption class="has-text-centered"></figcaption>
         </figure>
-        <p> ContactSDF has two key components: (1) SDF-based collision detection,
-          where robot and environment points query a geometric SDF that is constructed directly from the polytope representation of the object mesh or point cloud;  
-          and (2) SDF-based time-stepping prediction, where a velocity-space SDF is proposed to approximate the time-stepping of multi-contact dynamics based on the contact info obtained from the collision detection. 
-          With these two SDFs, the ContactSDF achieves a closed-form state dynamics and end-to-end differentiability (collision detection routine included).      
+        <p> 
         </p>
       </div>
     <!-- </div> -->
        <!-- /Figure -->
       <div style="text-align: center;">
-        <img src="./static/images/web_sdf_fig2.png" alt="Description of the image" style="max-width: 90%; height: auto;">
+        <img src="./static/images/all_correct.jpg" alt="Description of the image" style="max-width: 40%; height: auto;">
+        
+        <!-- <figcaption class="has-text-centered">Captions</figcaption> -->
+      </div>
+      <div style="text-align: center;">
+        <img src="./static/images/no_robust.jpg" alt="Description of the image" style="max-width: 40%; height: auto;">
+        
         <!-- <figcaption class="has-text-centered">Captions</figcaption> -->
       </div>
       <br>
@@ -392,69 +346,26 @@
 
 <section class="section">
   <div class="container is-max-desktop">
-    <!-- Results header. -->
-    <h1 class="title is-2">More Simulation Results</h1>
+    <h1 class="title is-2">Simulation Results</h1>
     <br>
-    <h3 class="title is-4" style="text-align: center;">Three-Ball Manipulation</h3>
-    <p>  In the three-ball manipulation task, the system includes three balls (red, green,
-      and blue), each of which has 3-DoF (moving XYZ directions)
-      and is actuated by a low-level position controller, and a 6-DoF
-      object laying on a frictional ground. The goal is that three balls
-      move the object from an initial pose to a desired on-ground
-      target pose.  
+    <h3 class="title is-4" style="text-align: center;">Push Task 2D Projection Trajectories across Fine-Tuning</h3>
+    <p>  In the Push Task, the system has 2 blocks (red and green) and 2 destination positions (red and green). The pretrained diffusion policy shows green to green mode as the dominant one. RoDif finetunes across the epochs to make red to red mode the dominant one after fine-tuning.
+        
     </p>
     <br>
 
-
-    <!--/ Results header. -->
     <div class="tabs is-toggle is-fullwidth is-centered">
       <ul>
-        <li class="is-active"><a class="tab-font">Cube</a></li>
-        <li><a class="tab-font">Foambrick</a></li>
-        <li><a class="tab-font">Stick</a></li>
+        
       </ul>
     </div>
 
-    <!-- Results videos. -->
-    <div class="columns is-vcentered has-text-centered is-full-width">
-      <!-- <div class="column">
-        <div class="publication-video">
-          <video class="interpolation-video tabs-balls" controls autoplay muted loop>
-            <source src="./static/videos/ball_cube/1.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div> -->
-
-      <div class="column">
-        <div class="publication-video">
-          <video class="interpolation-video tabs-balls" controls autoplay muted loop>
-            <source src="./static/videos/ball_cube/2.mp4"
-                    type="video/mp4">
-          </video>
-          
-        </div>
-      </div>
-
-      <div class="column">
-        <div class="publication-video">
-          <video class="interpolation-video tabs-balls" controls autoplay muted loop>
-            <source src="./static/videos/ball_cube/3.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
-
-      <div class="column">
-        <div class="publication-video">
-          <video class="interpolation-video tabs-balls" controls autoplay muted loop>
-            <source src="./static/videos/ball_cube/4.mp4"
-                    type="video/mp4">
-          </video>
-        </div>
-      </div>
-
+    <div class="has-text-centered" style="margin-top: 20px;">
+      <img src="./static/images/stitched_modes(2).png" 
+           alt="Three-Ball Manipulation Results" 
+           style="width: 100%; height: auto; border-radius: 10px;">
     </div>
+
   </div>
 </section>
 
@@ -462,66 +373,45 @@
 <section class="section">
   <div class="container is-max-desktop">
 
-    <!-- Results header. -->
-    <h3 class="title is-4" style="text-align: center;">Allegro On-palm Manipulation</h3>
-    <p>  We also demonstrate the ContactSDF model on a Allegro hand for on-palm object reorientation. 
-      The system includes a 6-DoF object laying on the palm of the Allegro hand and the fingers are actuated by a low-level joint PD controller. 
-      The goal is to reorient the object (solid) from an initial pose to a desired target pose (transparent). Click the tabs to check the manipulation results for different objects.
+    <h3 class="title is-4" style="text-align: center;">Variation of Fine-Tuned Diffusion Policy with Corruption rate</h3>
+    <p>  
     </p>
     <br>
 
-    <!--/ Results header. -->
-
-  <div class="tabs is-toggle is-fullwidth is-centered">
-    <ul>
-      <li class="is-active"><a class="tab-font">Cube</a></li>
-      <li><a class="tab-font">Foambrick</a></li>
-      <li><a class="tab-font">Stick</a></li>
-    </ul>
-  </div>
-
-  <!-- Results videos. -->
-  <div class="columns is-vcentered has-text-centered is-full-width">
-    <div class="column">
-      <div class="publication-video">
-        <video class="interpolation-video tabs-hands" controls autoplay muted loop>
-          <source src="./static/videos/hand_cube/1.mp4"
-                  type="video/mp4">
-        </video>
+    <div class="tabs is-toggle is-fullwidth is-centered">
+      <ul>
         
-      </div>
+      </ul>
     </div>
 
-    <div class="column">
-      <div class="publication-video">
-        <video class="interpolation-video tabs-hands" controls autoplay muted loop>
-          <source src="./static/videos/hand_cube/2.mp4"
-                  type="video/mp4">
-        </video>
-      </div>
+    <div class="has-text-centered" style="margin-top: 20px;">
+       <img src="./static/images/stitched_modes(4)(1).png" 
+           alt="Allegro On-palm Manipulation Results" 
+           style="width: 100%; height: auto; border-radius: 10px;">
     </div>
-
-    <div class="column">
-      <div class="publication-video">
-        <video class="interpolation-video tabs-hands" controls autoplay muted loop>
-          <source src="./static/videos/hand_cube/3.mp4"
-                  type="video/mp4">
-        </video>
-      </div>
-    </div>
-
-    <!-- <div class="column">
-      <div class="publication-video">
-        <video class="interpolation-video tabs-hands" controls autoplay muted loop>
-          <source src="./static/videos/hand_cube/4.mp4"
-                  type="video/mp4">
-        </video>
-      </div>
-    </div> -->
-
 
   </div>
-  <!--/ Results videos. -->
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+
+    <h3 class="title is-4" style="text-align: center;">Robustness Comparison of RoDif in comparison to Diffusion DPO at different noise rates for Avoid Task</h3>
+    <p>  
+    </p>
+    <br>
+
+    <div class="tabs is-toggle is-fullwidth is-centered">
+      <ul>
+        
+      </ul>
+    </div>
+
+    <div class="has-text-centered" style="margin-top: 20px;">
+       <img src="./static/images/Screenshot from 2026-02-01 02-24-26.png" 
+           alt="Allegro On-palm Manipulation Results" 
+           style="width: 100%; height: auto; border-radius: 10px;">
+    </div>
 
   </div>
 </section>
@@ -548,10 +438,10 @@
     <br>
     <h2 class="title">BibTeX</h2>
     <pre><code>@article{TBD,
-  author    = {Yang, Wen and Jin, Wanxin},
-  title     = {ContactSDF: Signed Distance Functions as Multi-Contact Models for Dexterous Manipulation},
+  author    = {Vatsa, Amitesh and Xie, Zhixian and Jin, Wanxin},
+  title     = {RoDiF: Robust Direct Fine-Tuning of Diffusion Policies with Corrupted Human Feedback},
   journal   = {tbd},
-  year      = {2024},
+  year      = {2026},
 }</code></pre>
   </div>
 </section>
